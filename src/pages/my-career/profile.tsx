@@ -111,6 +111,7 @@ const initialData: WizardData = {
   specialization: "",
   experience: "",
   salary: "",
+  salary_currency: "AED",
   technicalSkills: [],
   professionalSkills: [],
   softSkills: [],
@@ -168,6 +169,8 @@ export default function MyCareerProfile() {
     mutationFn: createProfile,
     onSuccess: (newProfile) => {
       queryClient.setQueryData(["profile"], newProfile);
+      queryClient.invalidateQueries({ queryKey: ["profile-me"] });
+      queryClient.invalidateQueries({ queryKey: ["profile-status"] });
       toast.success("Profile successfully created!");
       setShowSuccessModal(true);
     },
@@ -180,6 +183,8 @@ export default function MyCareerProfile() {
     mutationFn: updateProfile,
     onSuccess: (updatedProfile) => {
       queryClient.setQueryData(["profile"], updatedProfile);
+      queryClient.invalidateQueries({ queryKey: ["profile-me"] });
+      queryClient.invalidateQueries({ queryKey: ["profile-status"] });
       toast.success("Profile successfully updated!");
       setViewMode("view");
       setEditStep(null);

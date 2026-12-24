@@ -130,6 +130,7 @@ export function useCompetencyAssessment(options: Options = {}) {
       }));
 
       queryClient.invalidateQueries({ queryKey: ["assessment", data.assessment_id] });
+      queryClient.invalidateQueries({ queryKey: ["assessment-current"] });
     },
     onSettled: () => {
       setSyncDone(true);
@@ -144,6 +145,7 @@ export function useCompetencyAssessment(options: Options = {}) {
       setProfileStale(false);
       sessionStorage.setItem(STORAGE_KEY, data.assessment_id);
       queryClient.invalidateQueries({ queryKey: ["assessment", data.assessment_id] });
+      queryClient.invalidateQueries({ queryKey: ["assessment-current"] });
     },
   });
 

@@ -105,7 +105,7 @@ export default function CheckoutPage() {
             </>
           ) : (
             <>
-              Pay $49
+              Pay $49 USD
               <ArrowRight className="h-4 w-4" />
             </>
           )}
@@ -113,10 +113,17 @@ export default function CheckoutPage() {
 
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
 
-        <div className="mt-5 flex items-center justify-center gap-1.5 text-[12px] text-[#8A9BB5]">
+        <div className="mt-5 flex items-center justify-center gap-1.5 text-[12px] text-[#64748B]">
           <Lock className="h-3.5 w-3.5 shrink-0" />
           <span>Secure checkout powered by Stripe.</span>
         </div>
+        <p className="mt-2 text-[12px] text-[#64748B]">
+          For refund policy, please refer to our{" "}
+          <Link to="/privacy" className="font-medium text-[#0B1D3A] underline underline-offset-2 hover:text-[#5B7C99]">
+            Privacy Policy
+          </Link>
+          .
+        </p>
 
         <div className="mt-6 flex flex-col items-center gap-3">
           <Link

@@ -31,6 +31,7 @@ export function useSubmitAssessment(options?: { includeSaveStep?: boolean }) {
         });
 
         await queryClient.invalidateQueries({ queryKey: ["career-report", assessmentId] });
+        await queryClient.invalidateQueries({ queryKey: ["assessment-report", assessmentId] });
         await queryClient.invalidateQueries({ queryKey: ["assessment-current"] });
         await queryClient.invalidateQueries({ queryKey: ["assessments-list"] });
 

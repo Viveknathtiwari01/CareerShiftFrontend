@@ -1,18 +1,24 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { AppLoader } from "@/components/ui/app-loader";
 import { LoadingQuotesOverlay } from "@/components/ui/LoadingQuotesOverlay";
 import Step3BAnalysis from "@/components/assessment/Step3BAnalysis";
 import { ThreeBAnalysisHero } from "@/components/assessment/ThreeBAnalysisHero";
 import { useActiveAssessmentId } from "@/hooks/use-active-assessment";
 import { MarketRealityCheck } from "@/components/assessment/MarketRealityCheck";
-import { useQuery } from "@tanstack/react-query";
-import { formatGeneratedAt, generateTaskAiTools, getTaskAnalysis } from "@/api/analysis";
-import { generateReport } from "@/api/report";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  formatGeneratedAt,
+  generateTaskAiTools,
+  getComponentTools,
+  getTaskAnalysis,
+} from "@/api/analysis";
+import { generateReport, getReport } from "@/api/report";
 
 export default function ThreeBAnalysisPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { data: assessmentId, isLoading } = useActiveAssessmentId();
   const [generatingTools, setGeneratingTools] = useState(false);
   const [toolsError, setToolsError] = useState<string | null>(null);
@@ -24,16 +30,56 @@ export default function ThreeBAnalysisPage() {
     staleTime: 60_000,
   });
 
+  const reportQuery = useQuery({
+    queryKey: ["assessment-report", assessmentId],
+    queryFn: () => getReport(assessmentId!),
+    enabled: !!assessmentId,
+    retry: false,
+    staleTime: 60_000,
+  });
+
   const generatedLabel = formatGeneratedAt(analysisQuery.data?.generated_at);
   const hasAnalysis = (analysisQuery.data?.analyses?.length ?? 0) > 0;
+  const hasReport = !!reportQuery.data?.assessment_id;
+
+  const hasAiTools = useMemo(() => {
+    const analyses = analysisQuery.data?.analyses ?? [];
+    if (analyses.length === 0) return false;
+    let hasAnyComponent = false;
+    for (const item of analyses) {
+      const comps = item.components ?? [];
+      if (comps.length === 0) continue;
+      hasAnyComponent = true;
+      if (comps.some((comp) => getComponentTools(comp).length === 0)) {
+        return false;
+      }
+    }
+    if (hasAnyComponent) return true;
+    return analyses.some((item) => (item.recommended_tools?.length ?? 0) > 0);
+  }, [analysisQuery.data]);
 
   async function handleGenerateTools() {
     if (!assessmentId || generatingTools) return;
+    if (hasAiTools && hasReport) {
+      navigate(`/report?assessmentId=${assessmentId}`);
+      return;
+    }
+
     setGeneratingTools(true);
     setToolsError(null);
     try {
-      await generateTaskAiTools(assessmentId);
-      await generateReport(assessmentId, true);
+      if (!hasAiTools) {
+        await generateTaskAiTools(assessmentId);
+        await generateReport(assessmentId, true);
+      } else if (!hasReport) {
+        await generateReport(assessmentId, false);
+      }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["assessment-analysis", assessmentId] }),
+        queryClient.invalidateQueries({ queryKey: ["assessment-report", assessmentId] }),
+        queryClient.invalidateQueries({ queryKey: ["career-report", assessmentId] }),
+        queryClient.invalidateQueries({ queryKey: ["assessment-current"] }),
+      ]);
       navigate(`/report?assessmentId=${assessmentId}`);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Could not generate AI tools.";
@@ -84,10 +130,15 @@ export default function ThreeBAnalysisPage() {
       <div className="rounded-2xl border border-border bg-card px-5 py-5 sm:px-6 sm:py-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 max-w-xl">
-            <p className="text-sm font-bold text-[#0B1D3A]">Generate AI tools</p>
+            <p className="text-sm font-bold text-[#0B1D3A]">
+              {hasAiTools ? "AI tools ready" : "Generate AI tools"}
+            </p>
             <p className="mt-1 text-sm leading-relaxed text-[#5B7C99]">
-              Build industry-standard tools for each task and work component. Your assessment
-              is submitted automatically, then your Career Intelligence Report opens.
+              {hasAiTools
+                ? hasReport
+                  ? "AI tools have already been generated for your current 3B analysis. Open your Career Intelligence Report to view your toolkit and next steps."
+                  : "AI tools have already been generated for your current 3B analysis. Continue to build and open your Career Intelligence Report."
+                : "Build industry-standard tools for each task and work component. Your assessment is submitted automatically, then your Career Intelligence Report opens."}
             </p>
             {generatedLabel ? (
               <p className="mt-2 text-xs font-medium text-[#8AA0B8]">
@@ -105,13 +156,28 @@ export default function ThreeBAnalysisPage() {
             disabled={!assessmentId || !hasAnalysis || generatingTools}
             className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:brightness-[1.03] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
-            <Sparkles className="h-4 w-4" />
-            Generate AI Tools
+            {hasAiTools ? (
+              <>
+                {hasReport ? "View My Report" : "Generate My Report"}
+                <ArrowRight className="h-4 w-4" />
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-4 w-4" />
+                Generate AI Tools
+              </>
+            )}
           </button>
         </div>
       </div>
       {generatingTools ? (
-        <LoadingQuotesOverlay title={"Choosing the right AI tools\nfor your work..."} />
+        <LoadingQuotesOverlay
+          title={
+            hasAiTools
+              ? "Preparing your Career\nIntelligence Report..."
+              : "Choosing the right AI tools\nfor your work..."
+          }
+        />
       ) : null}
     </div>
   );

@@ -675,7 +675,9 @@ function ReportPreview() {
             your work.
           </p>
           <a
-            href="#"
+            href="/sample-report.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FDCF58] px-6 py-3.5 text-sm font-bold text-[#0B1D3A] shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#ebd593]"
           >
             View sample report <ArrowRight className="h-4 w-4" />
@@ -1147,7 +1149,7 @@ function Pricing() {
             <p className="mt-4 text-[15px] leading-relaxed text-[#64748B]">
               Get a complete{" "}
               <span className="font-semibold text-[#0B1D3A]">Career Intelligence Report</span> for
-              just $49 — limited launch pricing.
+              just $49 USD — limited-time launch pricing.
             </p>
           </div>
 
@@ -1155,24 +1157,26 @@ function Pricing() {
             <h3 className="font-display text-lg font-bold text-[#0B1D3A]">
               Career Intelligence Report
             </h3>
-            <p className="mt-1.5 text-sm text-[#94A3B8]">One-time payment</p>
+            <p className="mt-1.5 text-sm text-[#475569]">One-time payment</p>
 
             <div className="mt-7 flex items-center justify-center gap-3 sm:gap-3.5">
               <span className="relative inline-flex items-center justify-center px-0.5">
-                <span className="text-[1.65rem] font-medium leading-none text-[#94A3B8]">$99</span>
+                <span className="text-[1.45rem] font-medium leading-none text-[#64748B]">
+                  $99 USD
+                </span>
                 <span
-                  className="pointer-events-none absolute left-[-2px] right-[-2px] top-1/2 h-[2.5px] -translate-y-1/2 rotate-[-18deg] rounded-full bg-[#E11D48]"
+                  className="pointer-events-none absolute left-[-2px] right-[-2px] top-1/2 h-[2.5px] -translate-y-1/2 rotate-[-14deg] rounded-full bg-[#E11D48]"
                   aria-hidden
                 />
               </span>
-              <span className="font-display text-[2.75rem] font-bold leading-none tracking-tight text-[#0B1D3A] sm:text-[3rem]">
-                $49
+              <span className="font-display text-[2.5rem] font-bold leading-none tracking-tight text-[#0B1D3A] sm:text-[2.75rem]">
+                $49 <span className="text-[1.1rem] font-semibold tracking-normal text-[#475569]">USD</span>
               </span>
               <span className="inline-flex items-center rounded-full bg-[#FDCF58] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0B1D3A]">
                 50% OFF
               </span>
             </div>
-            <p className="mt-3 text-sm text-[#7DD3FC]">Limited time launch offer</p>
+            <p className="mt-3 text-sm font-medium text-[#92400E]">Limited time launch offer</p>
 
             <Link
               to="/auth"
@@ -1180,6 +1184,13 @@ function Pricing() {
             >
               Get My Report <ArrowRight className="h-4 w-4" />
             </Link>
+            <p className="mt-4 text-xs text-[#475569]">
+              For refund policy, please refer to our{" "}
+              <Link to="/privacy" className="font-medium text-[#0B1D3A] underline underline-offset-2 hover:text-[#92400E]">
+                Privacy Policy
+              </Link>
+              .
+            </p>
           </div>
 
           <div className="lg:border-l lg:border-[#E2E8F0] lg:pl-10 xl:pl-14">
