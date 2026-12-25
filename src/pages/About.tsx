@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { PublicHeader } from "@/components/layout/PublicHeader";
+import { PageSEO, buildBreadcrumbSchema } from "@/components/seo/PageSEO";
 export default function About() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -28,12 +30,23 @@ export default function About() {
 
   return (
     <div className="min-h-screen pt-16 overflow-x-hidden bg-white text-[#0B1D3A]">
-      <AboutNav />
-      <AboutHero />
-      <OurPurpose />
-      <FounderStory />
-      <OurValues />
-      <RealShifts />
+      <PageSEO
+        title="About CareerShift — Our Mission & Build/Bot/Blend Story"
+        description="Learn why CareerShift (Noorak Ventures FZE LLC) built the AI Career Readiness Assessment to help professionals navigate AI with clarity."
+        path="/about"
+        jsonLd={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
+      <PublicHeader />
+      <main>
+        <AboutHero />
+        <OurPurpose />
+        <FounderStory />
+        <OurValues />
+        <RealShifts />
+      </main>
       <Footer />
       <ScrollToTop />
     </div>

@@ -17,6 +17,7 @@ import { getProfileStatus } from "@/api/profile";
 import { Checkbox } from "@/components/ui/checkbox";
 import { PasswordRequirements } from "@/components/auth/PasswordRequirements";
 import { isPasswordValid } from "@/lib/passwordPolicy";
+import { PageSEO } from "@/components/seo/PageSEO";
 
 type AuthMode = "login" | "register" | "register-verify" | "forgot" | "forgot-verify" | "forgot-reset";
 
@@ -168,6 +169,11 @@ export default function AuthPage() {
 
   return (
     <div className="grid min-h-screen overflow-x-hidden lg:grid-cols-2">
+      <PageSEO
+        title="Log In or Sign Up — Start Free | CareerShift"
+        description="Sign in or create your free CareerShift account to start your AI Career Readiness Assessment."
+        path="/auth"
+      />
       {/* Left: brand panel */}
       <aside className="relative hidden overflow-hidden bg-[#0B1D3A] text-white lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-12 xl:px-16 xl:py-14">
         <Link to="/" className="relative z-10 inline-flex items-center">

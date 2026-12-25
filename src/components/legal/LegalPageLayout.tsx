@@ -20,6 +20,7 @@ import {
   type ReactNode,
 } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { PublicHeader } from "@/components/layout/PublicHeader";
 
 type LegalPageLayoutProps = {
   title: string;
@@ -70,8 +71,19 @@ export function LegalPageLayout({
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          setActiveId(targetId);
+        }
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!sections.length) return;
@@ -102,7 +114,7 @@ export function LegalPageLayout({
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F7F8FA] text-[#0B1D3A]">
-      <LegalNav />
+      <PublicHeader />
 
       {/* Hero */}
       <section className="relative border-b border-black/5 bg-white pt-16">

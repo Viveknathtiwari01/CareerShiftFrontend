@@ -4,6 +4,12 @@ import About from "../pages/About";
 import Auth from "../pages/Auth";
 import Privacy from "../pages/Privacy";
 import Terms from "../pages/Terms";
+import PricingPage from "../pages/PricingPage";
+import SampleReportPage from "../pages/SampleReportPage";
+import FaqPage from "../pages/FaqPage";
+import CorporatePage from "../pages/CorporatePage";
+import BlogPage from "../pages/BlogPage";
+import NotFound from "../pages/NotFound";
 import Checkout from "../pages/Checkout";
 import PaymentSuccess from "../pages/PaymentSuccess";
 import PaymentCancel from "../pages/PaymentCancel";
@@ -26,6 +32,11 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/about" element={<About />} />
+      <Route path="/pricing" element={<PricingPage />} />
+      <Route path="/sample-report" element={<SampleReportPage />} />
+      <Route path="/faq" element={<FaqPage />} />
+      <Route path="/corporate" element={<CorporatePage />} />
+      <Route path="/blog" element={<BlogPage />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
@@ -48,6 +59,8 @@ export default function AppRoutes() {
         <Route path="/ai-fitness" element={<AIFitness />} />
         {/* <Route path="/workshops" element={<Workshops />} /> */}
       </Route>
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

@@ -1,9 +1,20 @@
 import { Link } from "react-router-dom";
 import { LegalPageLayout, LegalSection } from "@/components/legal/LegalPageLayout";
+import { PageSEO, buildBreadcrumbSchema } from "@/components/seo/PageSEO";
 
 export default function Privacy() {
   return (
-    <LegalPageLayout
+    <>
+      <PageSEO
+        title="Privacy Policy | CareerShift"
+        description="How CareerShift (Noorak Ventures FZE LLC) collects, uses, and protects your personal information and uploaded documents."
+        path="/privacy"
+        jsonLd={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
+      <LegalPageLayout
       title="Privacy Policy"
       lastUpdated="September 2026"
       badge="Privacy"
@@ -159,5 +170,6 @@ export default function Privacy() {
         </div>
       </LegalSection>
     </LegalPageLayout>
+    </>
   );
 }

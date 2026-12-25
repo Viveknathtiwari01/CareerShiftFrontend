@@ -43,6 +43,17 @@ import { restoreSectionFromHash, scrollToSection } from "@/lib/scroll-to-section
 import heroImg from "@/assets/hero.jpg";
 import logoImg from "@/assets/Logo.png";
 import { Footer } from "@/components/layout/Footer";
+import { PublicHeader } from "@/components/layout/PublicHeader";
+import {
+  PageSEO,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildProductOfferSchema,
+  buildWebSiteSchema,
+} from "@/components/seo/PageSEO";
+import { PRICING } from "@/config/site";
+import { FAQS } from "@/data/faqs";
+import { toast } from "sonner";
 
 export default Landing;
 
@@ -53,20 +64,33 @@ function Landing() {
 
   return (
     <div className="min-h-screen pt-16 overflow-x-hidden bg-background text-foreground">
-      <Nav />
-      <Hero />
-      <MockStats />
-      <Problem />
-      <TheCareerShiftWay />
-      <section id="how">
-        <HowItWorks />
-        <ReportPreview />
-      </section>
-      <WorkIntelligence />
-      <Features />
-      <Pricing />
-      <FAQ />
-      <ContactUs />
+      <PageSEO
+        title="CareerShift — AI Career Readiness Assessment & 3B Career Report"
+        description={`Take the CareerShift AI Career Readiness Assessment to map what to Build, Bot, and Blend in your role. ${PRICING.saleName}: ${PRICING.priceFormatted} (regular ${PRICING.regularPriceFormatted}) until ${PRICING.offerEndLabel}.`}
+        path="/"
+        jsonLd={[
+          buildOrganizationSchema(),
+          buildWebSiteSchema(),
+          buildProductOfferSchema(),
+          buildFaqSchema(FAQS),
+        ]}
+      />
+      <PublicHeader />
+      <main>
+        <Hero />
+        <MockStats />
+        <Problem />
+        <TheCareerShiftWay />
+        <section id="how">
+          <HowItWorks />
+          <ReportPreview />
+        </section>
+        <WorkIntelligence />
+        <Features />
+        <Pricing />
+        <FAQ />
+        <ContactUs />
+      </main>
       <Footer />
       <ScrollToTop />
     </div>
@@ -196,30 +220,31 @@ function Hero() {
       
       <div className="container-page animate-fade-in-up relative grid gap-8 pt-4 pb-4 md:gap-10 md:pt-8 md:pb-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-8 lg:pb-6 items-center">
         <div className="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
-          <div className="inline-flex items-center text-xs font-semibold tracking-widest text-black/60 uppercase rounded-md border border-black/15 px-3 py-1.5 bg-white shadow-sm">
-            CAREER INTELLIGENCE FOR THE FUTURE OF WORK
+          <div className="inline-flex items-center text-xs font-semibold tracking-widest text-[#92400E] uppercase rounded-md border border-[#F2C94C]/60 px-3 py-1.5 bg-[#FFFBEB] shadow-sm">
+            {PRICING.saleName} · {PRICING.priceFormatted} until {PRICING.offerEndLabel}
           </div>
-          <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.1] tracking-tight text-[#0B1D3A] sm:text-5xl lg:text-6xl">
-            <span className="whitespace-nowrap">Your work is changing.</span>
-            <br />
-            <span className="text-[#D68822] whitespace-nowrap">Know what to do next.</span>
+          <h1 className="mt-4 font-display text-[30px] font-bold leading-[1.12] tracking-tight text-[#0B1D3A] sm:text-5xl lg:text-[54px]">
+            AI Career Readiness Assessment
+            <span className="mt-2 block text-[22px] font-semibold text-[#D68822] sm:text-[32px] lg:text-[34px]">
+              Your work is changing. Know what to do next.
+            </span>
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-black/70">
-            CareerShift analyses your role, tasks and skills to show what to Build, Bot and Blend - and gives you practical tools and opportunities for what comes next.
+            CareerShift analyses your role, tasks and skills to show what to Build, Bot and Blend — and gives you practical tools and opportunities for what comes next.
           </p>
           <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row lg:mr-auto max-w-2xl">
             <Link
               to="/auth"
               className="inline-flex w-full sm:w-auto whitespace-nowrap items-center justify-center gap-2 rounded-full bg-[#FDCF58] px-8 py-3.5 text-sm font-bold text-black shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#ebd593]"
             >
-              Get my Career Intelligence Report
+              Get my Report — {PRICING.priceFormatted}
             </Link>
-            <SectionLink
-              sectionId="report"
+            <Link
+              to="/sample-report"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-black/10 bg-transparent px-8 py-3.5 text-sm font-bold text-[#0B1D3A] transition-colors hover:bg-black/5"
             >
               View sample report
-            </SectionLink>
+            </Link>
           </div>
           <div className="mt-4 flex items-center gap-2 text-sm text-black/60 font-medium">
             <Clock className="h-4 w-4" />
@@ -674,14 +699,22 @@ function ReportPreview() {
             A practical, easy-to-read report with insights, opportunities and tools - tailored to
             your work.
           </p>
-          <a
-            href="/sample-report.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FDCF58] px-6 py-3.5 text-sm font-bold text-[#0B1D3A] shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#ebd593]"
-          >
-            View sample report <ArrowRight className="h-4 w-4" />
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/sample-report"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FDCF58] px-6 py-3.5 text-sm font-bold text-[#0B1D3A] shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#ebd593]"
+            >
+              View sample report <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="/sample-report.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0B1D3A]/15 bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1D3A] transition-colors hover:bg-[#F8FAFC]"
+            >
+              Open PDF directly
+            </a>
+          </div>
         </div>
 
         <div className="relative min-w-0">
@@ -1127,42 +1160,46 @@ function Features() {
 
 /* ---------- PRICING ---------- */
 function Pricing() {
-  const included = [
-    "Personalized to your role and work",
-    "Task and skill analysis",
-    "Automation and augmentation opportunities",
-    "Relevant tools and solutions",
-    "Clear next steps",
-  ];
-
   return (
     <section id="pricing" className="bg-white py-12 md:py-16">
       <div className="container-page animate-fade-in-up">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_minmax(420px,1.15fr)_0.85fr] lg:items-center lg:gap-8 xl:gap-10">
           <div className="max-w-sm">
-            <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#64748B] rounded-md border border-black/10 px-3 py-1.5 bg-white shadow-sm">
-              Pricing
+            <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#92400E] rounded-md border border-[#F2C94C]/60 px-3 py-1.5 bg-[#FFFBEB] shadow-sm">
+              {PRICING.saleName}
             </div>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B1D3A] sm:text-4xl">
               One report. Real value.
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#64748B]">
-              Get a complete{" "}
-              <span className="font-semibold text-[#0B1D3A]">Career Intelligence Report</span> for
-              just $49 USD — limited-time launch pricing.
+            <p className="mt-4 text-[15px] leading-relaxed text-[#475569]">
+              Get your complete{" "}
+              <span className="font-semibold text-[#0B1D3A]">AI Career Readiness &amp; Intelligence Report</span>{" "}
+              for <strong className="text-[#0B1D3A]">{PRICING.priceFormatted}</strong> during our{" "}
+              {PRICING.saleName} (ends {PRICING.offerEndLabel}).
             </p>
+            <p className="mt-3 text-xs leading-relaxed text-[#475569]">
+              <strong className="text-[#0B1D3A]">Free first:</strong> create an account, set up your
+              role, and download the redacted sample report. Payment is taken only at Stripe Checkout
+              when you unlock your full assessment.
+            </p>
+            <Link
+              to="/pricing"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1D3A] underline underline-offset-4 hover:text-[#D68822]"
+            >
+              See full Free vs. Paid breakdown <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <div className="mx-auto w-full max-w-[480px] rounded-3xl border border-[#F2C94C]/50 bg-[#FFFBEB] px-10 py-9 text-center shadow-[0_8px_28px_rgba(242,201,76,0.12)] sm:px-12">
+          <div className="mx-auto w-full max-w-[480px] rounded-3xl border border-[#F2C94C]/50 bg-[#FFFBEB] px-8 py-9 text-center shadow-[0_8px_28px_rgba(242,201,76,0.12)] sm:px-12">
             <h3 className="font-display text-lg font-bold text-[#0B1D3A]">
               Career Intelligence Report
             </h3>
-            <p className="mt-1.5 text-sm text-[#475569]">One-time payment</p>
+            <p className="mt-1.5 text-sm text-[#475569]">One-time payment · No subscription</p>
 
-            <div className="mt-7 flex items-center justify-center gap-3 sm:gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
               <span className="relative inline-flex items-center justify-center px-0.5">
                 <span className="text-[1.45rem] font-medium leading-none text-[#64748B]">
-                  $99 USD
+                  {PRICING.regularPriceFormatted}
                 </span>
                 <span
                   className="pointer-events-none absolute left-[-2px] right-[-2px] top-1/2 h-[2.5px] -translate-y-1/2 rotate-[-14deg] rounded-full bg-[#E11D48]"
@@ -1170,32 +1207,44 @@ function Pricing() {
                 />
               </span>
               <span className="font-display text-[2.5rem] font-bold leading-none tracking-tight text-[#0B1D3A] sm:text-[2.75rem]">
-                $49 <span className="text-[1.1rem] font-semibold tracking-normal text-[#475569]">USD</span>
+                ${PRICING.price}{" "}
+                <span className="text-[1.1rem] font-semibold tracking-normal text-[#475569]">
+                  {PRICING.currency}
+                </span>
               </span>
               <span className="inline-flex items-center rounded-full bg-[#FDCF58] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0B1D3A]">
-                50% OFF
+                {PRICING.discountBadge}
               </span>
             </div>
-            <p className="mt-3 text-sm font-medium text-[#92400E]">Limited time launch offer</p>
+            <p className="mt-3 text-sm font-medium text-[#92400E]">
+              {PRICING.saleName} · Offer ends {PRICING.offerEndLabel}
+            </p>
 
             <Link
               to="/auth"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FDCF58] px-5 py-3.5 text-sm font-bold text-[#0B1D3A] shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#ebd593]"
             >
-              Get My Report <ArrowRight className="h-4 w-4" />
+              Get My Report — {PRICING.priceFormatted} <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="mt-4 text-xs text-[#475569]">
-              For refund policy, please refer to our{" "}
-              <Link to="/privacy" className="font-medium text-[#0B1D3A] underline underline-offset-2 hover:text-[#92400E]">
-                Privacy Policy
+            <p className="mt-4 text-xs leading-relaxed text-[#475569]">{PRICING.taxNote}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+              {PRICING.refundSummary}{" "}
+              <Link
+                to={PRICING.refundPolicyPath}
+                className="font-medium text-[#0B1D3A] underline underline-offset-2 hover:text-[#92400E]"
+              >
+                Refund Policy (Terms §18)
               </Link>
               .
             </p>
           </div>
 
           <div className="lg:border-l lg:border-[#E2E8F0] lg:pl-10 xl:pl-14">
+            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#0B1D3A]">
+              Unlocked for {PRICING.priceFormatted}
+            </p>
             <ul className="space-y-3.5">
-              {included.map((item) => (
+              {PRICING.paidScope.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-[#0B1D3A]">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14B8A6]" />
                   <span>{item}</span>
@@ -1213,99 +1262,6 @@ function Pricing() {
 function FAQ() {
   const [open, setOpen] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const qs = [
-    {
-      q: "Why I Built CareerShift",
-      a: `I kept watching smart, capable people freeze.
-
-Not because they were lazy. Not because they didn't care. But because every piece of AI advice fell into one of two traps: <b>too academic to act on</b>, or <b>so sensational it paralyzed them</b>.
-
-I knew this because I lived it. I spent months chasing the <b>"right"</b> AI tools</b>, burning money on software that promised to transform my work but never fit my actual day. I was learning plenty. I just wasn't getting any clearer on what <b>I should do</b>.
-<br/><br/>
-
-Then I started noticing something in the rooms I facilitated. The same hesitation. The same quiet hope that maybe this wave would pass before it reached their desk. People weren't resisting change they were <b>missing a map</b>.
-<br/><br/>
-
-That's when it hit me:it doesn't matter when your organization officially starts optimizing with AI. The market is already moving. Your old skill set won't be irrelevant someday it's becoming irrelevant now.
-
-I built CareerShift because I was tired of watching talented people get left behind by generic noise. I wanted something that didn't just explain AI, but told you exactly which parts of <b>your role to automate </b>, which human skills to double down on, and what your next 12 months should actually look like.
-<br/><br/>
-No more guesswork. No more hype. Just a clear, personal roadmap.
-<br/><br/>
-Because the goal isn't to turn you into an AI expert. It's to make sure <b>you're not replaced by one.</b>`,
-    },
-    {
-      q: "How is CareerShift different from a generic AI chatbot?",
-      a: `CareerShift isn't a chatbot, and it's not an LLM guessing at your job.
-
-Generic AI tools will happily suggest random tasks to automate based on a prompt. CareerShift is built on a structured competency engine embedded with globally accepted skills and performance frameworks that organizations actually use as their talent backbone.
-<br/><br/>
-We anchor your assessment to real, validated job architecture. Our intelligence layer draws from globally accepted frameworks the same structured definitions of tasks, skills, and competencies used by governments and enterprises to map workforce capability. This isn't AI making up what it thinks you do. It's AI routing your actual role against verified industry standards.
-<br/><br/>
-The result? You don't get a conversation. You get a score, a task-routing breakdown (automate vs. augment vs. master), and a 12-month roadmap grounded in how talent actually gets measured and developed.
-<br/><br/>
-In short: Chatbots give opinions. CareerShift gives an assessment, direction, and guidance.`,
-    },
-    {
-      q: "What is CareerShift?",
-      a: `CareerShift is an AI fitness assessment platform. It analyzes your specific role and tasks, then delivers a structured report with your automation risk score, a task-routing breakdown, and a 12-month upskill roadmap grounded in real competency frameworks, not generic advice.
-<br/><br/>
-You can auto-generate tasks based on your role title, or manually enter your own and you have full control to edit, refine, or rewrite the final description of each task. That way, the tools and suggestions you get back are mapped to what you actually do, not what a database thinks you do.`,
-    },
-    {
-      q: "Who is it built for?",
-      a: "Mid-level and senior professionals with 5–20 years of experience marketers, consultants, HR, finance, ops, and executives. If you have a defined role with real tasks to analyze, CareerShift can map it.",
-    },
-    {
-      q: "How long does the assessment take?",
-      a: `12–20 minutes. Progress autosaves, so you can pause and resume anytime.
-<br/><br/>
-Most people finish in one sitting because the questions are tied to your actual tasks not abstract personality quizzes. You can auto-populate tasks or enter your own, and you control the final wording so the analysis maps to your real workflow. When you're done, your report generates instantly.`,
-    },
-    {
-      q: "Is the report really one-time?",
-      a: `Yes. One payment. One comprehensive report.
-<br/><br/>
-No subscription, no hidden fees, and no "upgrade to unlock" games. We priced it like a book that changes your career because that's what it is.`,
-    },
-    {
-      q: "Can my team or company use this?",
-      a: `Absolutely.
-<br/><br/>
-For teams of 5–50, we offer an Enterprise tier with a team dashboard, role benchmarking, admin controls, and SSO.
-<br/><br/>
-For larger organizations, we build custom workforce readiness programs. Contact sales to learn more.`,
-    },
-    {
-      q: "What if my role is niche?",
-      a: `The assessment adapts to your inputs. Even if your title is uncommon, CareerShift maps your actual tasks against validated competency frameworks.
-<br/><br/>
-You can auto-generate a task list from your role, type in your own tasks from scratch, or mix both and you have full control to edit the final description of every task. The more specific and accurate you are about what you actually do, the sharper your tool recommendations and roadmap become.`,
-    },
-    {
-      q: "Is my data private?",
-      a: `Yes. Your data is encrypted in transit and at rest, and is never used to train third-party models.
-<br/><br/>
-Your report is yours. Period.`,
-    },
-    {
-      q: "Can I share my report with my manager?",
-      a: `Yes. Every paid report includes a PDF export and a private shareable link perfect for performance reviews, career conversations, or proving you're thinking ahead.`,
-      a: `Yes.<br/><br/>Your CareerShift report can be used as a practical starting point for a career or development conversation with your manager.<br/><br/>Rather than discussing development only in broad terms, you can use the report to explore questions such as:<br/><br/>Where should I strengthen my capability?<br/>Which repetitive parts of my work could potentially be automated?<br/>Where could AI help me perform better?<br/>Which capabilities may become more important for my future role?<br/><br/>You decide whether and with whom you want to share your report.`,
-    },
-    {
-      q: "Who built this?",
-      a: `CareerShift is developed by Noorak Ventures FZE.<br/><br/>It was built around a simple belief:<br/>People should not have to wait for their employer, their industry or the job market to tell them that their role has changed.<br/><br/>CareerShift is designed to give individuals a structured way to understand their own work, evaluate how technology may affect it and make more deliberate decisions about what they build next.`,
-    },
-    {
-      q: "Do you offer workshops for teams or organizations?",
-      a: `Yes.<br/><br/>CareerShift also supports organizations through workshops and learning experiences focused on practical AI adoption, workforce readiness and capability development.<br/><br/>These can build on the same principle as the CareerShift journey:<br/>understand the work → identify where AI matters → determine what to BUILD, BOT or BLEND → develop the capabilities required to move forward.<br/><br/>Programs can be designed around specific teams, functions, leadership populations or broader workforce priorities.`,
-    },
-    {
-      q: "Contact Us",
-      a: `Let’s talk about your next move.<br/><br/>Whether you’re understanding how AI may reshape your own work or mapping what it means for your workforce, CareerShift helps turn uncertainty into a clearer next move.`,
-    },
-  ];
 
   useEffect(() => {
     if (!open) return;
@@ -1325,23 +1281,32 @@ Your report is yours. Period.`,
       <section id="faq" className="bg-[#F3F7FC] py-10 md:py-14">
         <div className="container-page animate-fade-in-up flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#64748B] rounded-md border border-black/10 px-3 py-1.5 bg-white shadow-sm">
+            <div className="inline-flex items-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#475569] rounded-md border border-black/10 px-3 py-1.5 bg-white shadow-sm">
               Frequently asked questions
             </div>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B1D3A] sm:text-4xl">
               Have questions?
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#64748B]">
-              Find answers to common questions about the report, process and more.
+            <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
+              Find answers about Free vs. Paid scope, {PRICING.priceFormatted} sale pricing, refunds,
+              privacy, and team programs.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border-2 border-[#0B1D3A]/15 bg-white px-7 py-3 text-sm font-bold text-[#0B1D3A] transition-colors hover:border-[#0B1D3A]/30 hover:bg-white/80 sm:self-center"
-          >
-            View FAQ <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/faq"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0B1D3A] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#162D54]"
+            >
+              Open FAQ Page <ArrowRight className="h-4 w-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#0B1D3A]/15 bg-white px-6 py-3 text-sm font-bold text-[#0B1D3A] transition-colors hover:border-[#0B1D3A]/30 hover:bg-white/80"
+            >
+              Quick view
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1359,7 +1324,7 @@ Your report is yours. Period.`,
           >
             <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#64748B]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#475569]">
                   FAQ
                 </p>
                 <h3
@@ -1379,10 +1344,11 @@ Your report is yours. Period.`,
               </button>
             </div>
             <div className="overflow-y-auto divide-y divide-border">
-              {qs.map((item, index) => (
+              {FAQS.map((item, index) => (
                 <FaqItem
                   key={item.q}
-                  {...item}
+                  q={item.q}
+                  paragraphs={item.paragraphs}
                   isOpen={openIndex === index}
                   onToggle={() => setOpenIndex(openIndex === index ? null : index)}
                 />
@@ -1395,17 +1361,28 @@ Your report is yours. Period.`,
   );
 }
 
-function FaqItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boolean; onToggle: () => void }) {
+function FaqItem({
+  q,
+  paragraphs,
+  isOpen,
+  onToggle,
+}: {
+  q: string;
+  paragraphs: string[];
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
   return (
     <div className="px-6">
       <button
+        type="button"
         onClick={onToggle}
         className="flex w-full items-center justify-between gap-4 py-5 text-left"
         aria-expanded={isOpen}
       >
-        <span className="font-display text-base font-semibold">{q}</span>
+        <span className="font-display text-base font-semibold text-[#0B1D3A]">{q}</span>
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-card-foreground/70 transition-transform ${
+          className={`h-5 w-5 shrink-0 text-[#475569] transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         />
@@ -1415,8 +1392,10 @@ function FaqItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boo
           isOpen ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"
         }`}
       >
-        <div className="min-h-0">
-          <div className="text-sm leading-relaxed text-card-foreground/80 faq-content" dangerouslySetInnerHTML={{ __html: a }} />
+        <div className="min-h-0 space-y-2.5 text-sm leading-relaxed text-[#475569]">
+          {paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
       </div>
     </div>
@@ -1591,7 +1570,15 @@ function ContactUs() {
           <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
             <div className="rounded-3xl border border-black/5 bg-white p-8 shadow-[0_8px_28px_rgba(11,29,58,0.06)]">
             <h3 className="mb-6 font-display text-xl font-semibold text-[#0B1D3A]">Send a Message</h3>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form
+              className="space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                toast.info(
+                  "Direct form delivery is being connected. Please reach out to CareerShift on LinkedIn or Instagram while we finalize email routing.",
+                );
+              }}
+            >
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-[#334155]">

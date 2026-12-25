@@ -32,7 +32,8 @@ export function RouteRobots() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const content = shouldNoIndex(pathname) ? "noindex, nofollow" : "index, follow";
+    const isPageNoIndex = document.documentElement.getAttribute("data-page-noindex") === "true";
+    const content = shouldNoIndex(pathname) || isPageNoIndex ? "noindex, nofollow" : "index, follow";
     let meta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!meta) {
       meta = document.createElement("meta");

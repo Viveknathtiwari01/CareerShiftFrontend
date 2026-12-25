@@ -1,9 +1,20 @@
 import { Link } from "react-router-dom";
 import { LegalPageLayout, LegalSection } from "@/components/legal/LegalPageLayout";
+import { PageSEO, buildBreadcrumbSchema } from "@/components/seo/PageSEO";
 
 export default function Terms() {
   return (
-    <LegalPageLayout
+    <>
+      <PageSEO
+        title="Terms & Conditions (Including Refund Policy) | CareerShift"
+        description="Terms & Conditions governing CareerShift, including pricing, report generations, AI-assisted analysis disclaimers, and Section 18 No-Refund Policy."
+        path="/terms"
+        jsonLd={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms & Conditions", path: "/terms" },
+        ])}
+      />
+      <LegalPageLayout
       title="Terms & Conditions"
       lastUpdated="September 2026"
       badge="Terms"
@@ -446,5 +457,6 @@ export default function Terms() {
         </div>
       </LegalSection>
     </LegalPageLayout>
+    </>
   );
 }
