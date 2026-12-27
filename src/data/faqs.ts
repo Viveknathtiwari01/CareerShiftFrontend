@@ -29,11 +29,11 @@ export const FAQS: FaqEntry[] = [
   },
   {
     q: "How much does the report cost and are there taxes or refunds?",
-    plain: `During our ${PRICING.saleName} (ending ${PRICING.offerEndLabel}), the Career Intelligence Report is ${PRICING.priceFormatted} one-time (regular price ${PRICING.regularPriceFormatted}, ${PRICING.discountBadge}). ${PRICING.taxNote} Because this is a personalized digital report using AI processing once started, purchases are non-refundable once the assessment or report generation begins (see Terms & Conditions Section 18).`,
+    plain: `During our ${PRICING.saleName} (ending ${PRICING.offerEndLabel}), the Career Intelligence Report is ${PRICING.priceFormatted} one-time (regular price ${PRICING.regularPriceFormatted}, ${PRICING.discountBadge}). ${PRICING.taxNote} Because this is a personalized digital report using AI processing once started, purchases are non-refundable once the assessment or report generation begins (see our Refund Policy).`,
     paragraphs: [
       `During our ${PRICING.saleName} (ending ${PRICING.offerEndLabel}), the complete Career Intelligence Report is ${PRICING.priceFormatted} one-time (regular price ${PRICING.regularPriceFormatted} — ${PRICING.discountBadge}).`,
       `${PRICING.taxNote} No hidden fees, subscriptions, or renewal charges.`,
-      "Refund policy: because your report is a personalized digital product that consumes AI processing resources once started, all purchases are final and non-refundable once access begins. See Section 18 (No-Refund Policy) of our Terms & Conditions for full details and technical-issue support.",
+      "Refund policy: because your report is a personalized digital product that consumes AI processing resources once started, all purchases are final and non-refundable once access begins. See our Refund Policy for full details and technical-issue support.",
     ],
   },
   {

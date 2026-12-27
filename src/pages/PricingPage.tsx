@@ -112,7 +112,7 @@ export default function PricingPage() {
                     to={PRICING.refundPolicyPath}
                     className="font-semibold text-[#0B1D3A] underline underline-offset-2 hover:text-[#92400E]"
                   >
-                    Read Refund Policy (Terms §18)
+                    Refund Policy
                   </Link>
                 </p>
               </div>

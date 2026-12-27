@@ -7,7 +7,7 @@ export default function Terms() {
     <>
       <PageSEO
         title="Terms & Conditions (Including Refund Policy) | CareerShift"
-        description="Terms & Conditions governing CareerShift, including pricing, report generations, AI-assisted analysis disclaimers, and Section 18 No-Refund Policy."
+        description="Terms & Conditions governing CareerShift, including pricing, report generations, AI-assisted analysis disclaimers, and Refund Policy."
         path="/terms"
         jsonLd={buildBreadcrumbSchema([
           { name: "Home", path: "/" },

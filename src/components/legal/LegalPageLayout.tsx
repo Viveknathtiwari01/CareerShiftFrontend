@@ -190,26 +190,31 @@ export function LegalPageLayout({
                   On this page
                 </p>
                 <nav className="mt-4 max-h-[calc(100vh-10rem)] space-y-0.5 overflow-y-auto pr-1">
-                  {sections.map((s, index) => (
-                    <a
-                      key={s.id}
-                      href={`#${s.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection(s.id);
-                      }}
-                      className={`block rounded-lg px-3 py-2 text-[13px] leading-snug transition-colors ${
-                        activeId === s.id
-                          ? "bg-[#FDCF58]/15 font-semibold text-[#0B1D3A]"
-                          : "text-[#3B4A72]/85 hover:bg-black/[0.03] hover:text-[#0B1D3A]"
-                      }`}
-                    >
-                      <span className="mr-2 inline-block w-5 text-[11px] font-semibold text-[#8A9BB5]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      {s.title.replace(/^\d+\.\s*/, "")}
-                    </a>
-                  ))}
+                  {sections.map((s) => {
+                    const numMatch = s.title.match(/^(\d+)\.\s*/);
+                    const numLabel = numMatch ? numMatch[1].padStart(2, "0") : null;
+                    const displayTitle = s.title.replace(/^\d+\.\s*/, "");
+                    return (
+                      <a
+                        key={s.id}
+                        href={`#${s.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToSection(s.id);
+                        }}
+                        className={`block rounded-lg px-3 py-2 text-[13px] leading-snug transition-colors ${
+                          activeId === s.id
+                            ? "bg-[#FDCF58]/15 font-semibold text-[#0B1D3A]"
+                            : "text-[#3B4A72]/85 hover:bg-black/[0.03] hover:text-[#0B1D3A]"
+                        }`}
+                      >
+                        <span className="mr-2 inline-block w-5 text-[11px] font-semibold text-[#8A9BB5]">
+                          {numLabel ?? "—"}
+                        </span>
+                        {displayTitle}
+                      </a>
+                    );
+                  })}
                 </nav>
               </div>
             </aside>

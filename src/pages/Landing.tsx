@@ -1233,7 +1233,7 @@ function Pricing() {
                 to={PRICING.refundPolicyPath}
                 className="font-medium text-[#0B1D3A] underline underline-offset-2 hover:text-[#92400E]"
               >
-                Refund Policy (Terms §18)
+                Refund Policy
               </Link>
               .
             </p>
